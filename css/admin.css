@@ -1,0 +1,876 @@
+/*
+ * لوحة تحكم أمان اليمن - أنماط CSS
+ * تصميم عصري ومتجاوب
+ */
+
+/* المتغيرات الأساسية */
+:root {
+    --primary-color: #0F4C81;
+    --secondary-color: #1A73E8;
+    --accent-color: #E53935;
+    --success-color: #43A047;
+    --warning-color: #FB8C00;
+    --danger-color: #E53935;
+    --text-dark: #2D3748;
+    --text-light: #718096;
+    --bg-light: #F7FAFC;
+    --bg-white: #FFFFFF;
+    --border-color: #E2E8F0;
+    --sidebar-width: 260px;
+    --header-height: 70px;
+    --transition-speed: 0.3s;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+}
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* القائمة الجانبية */
+.sidebar {
+    width: var(--sidebar-width);
+    background: linear-gradient(180deg, var(--primary-color) 0%, #0a3a63 100%);
+    color: white;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    box-shadow: var(--shadow-lg);
+}
+
+.sidebar-header {
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 5px;
+}
+
+.logo i {
+    font-size: 2rem;
+    color: #4FC3F7;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    font-weight: 500;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 20px 0;
+    overflow-y: auto;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: all var(--transition-speed) ease;
+    border-right: 4px solid transparent;
+    font-weight: 500;
+}
+
+.sidebar-nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-right-color: #4FC3F7;
+}
+
+.sidebar-nav a.active {
+    background: rgba(79, 195, 247, 0.2);
+    color: white;
+    border-right-color: #4FC3F7;
+}
+
+.sidebar-nav a i {
+    width: 24px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: rgba(229, 57, 53, 0.2);
+    color: #FFCDD2;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all var(--transition-speed) ease;
+}
+
+.logout-btn:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* المحتوى الرئيسي */
+.main-content {
+    flex: 1;
+    margin-right: var(--sidebar-width);
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* رأس الصفحة */
+.page-header {
+    background: var(--bg-white);
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-title h1 {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.header-title p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 15px;
+    background: var(--bg-light);
+    border-radius: var(--radius-lg);
+}
+
+.admin-info i {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+}
+
+.admin-name {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* قسم الإحصائيات */
+.stats-section {
+    padding: 30px 40px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.stat-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-speed) ease;
+    border: 1px solid var(--border-color);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+.stat-icon.reports-icon {
+    background: rgba(229, 57, 53, 0.1);
+    color: var(--accent-color);
+}
+
+.stat-icon.new-icon {
+    background: rgba(251, 140, 0, 0.1);
+    color: var(--warning-color);
+}
+
+.stat-icon.news-icon {
+    background: rgba(26, 115, 232, 0.1);
+    color: var(--secondary-color);
+}
+
+.stat-icon.pending-icon {
+    background: rgba(67, 160, 71, 0.1);
+    color: var(--success-color);
+}
+
+.stat-info h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.stat-info p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* قسم الإجراءات السريعة */
+.quick-actions {
+    padding: 0 40px 30px;
+}
+
+.quick-actions h2 {
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.action-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-md);
+    padding: 25px 20px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+    transition: all var(--transition-speed) ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.action-card:hover {
+    border-color: var(--primary-color);
+    background: rgba(15, 76, 129, 0.02);
+    transform: translateY(-2px);
+}
+
+.action-card i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    transition: all var(--transition-speed) ease;
+}
+
+.action-card:hover i {
+    transform: scale(1.1);
+}
+
+.action-card span {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* قسم الأحداث الأخيرة */
+.recent-section {
+    padding: 0 40px 30px;
+}
+
+.recent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+}
+
+.recent-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-light);
+}
+
+.card-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.view-all {
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all var(--transition-speed) ease;
+}
+
+.view-all:hover {
+    color: var(--secondary-color);
+}
+
+.view-all i {
+    font-size: 0.8rem;
+}
+
+.card-body {
+    padding: 15px 0;
+}
+
+.recent-list {
+    list-style: none;
+}
+
+.recent-list li a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all var(--transition-speed) ease;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.recent-list li:last-child a {
+    border-bottom: none;
+}
+
+.recent-list li a:hover {
+    background: var(--bg-light);
+}
+
+.news-title {
+    flex: 1;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.news-date {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    white-space: nowrap;
+}
+
+.reports-list li a {
+    flex-wrap: wrap;
+}
+
+.report-type {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 90px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.report-type i {
+    font-size: 0.9rem;
+}
+
+.report-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.report-status {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: rgba(251, 140, 0, 0.1);
+    color: var(--warning-color);
+}
+
+.status-in_progress {
+    background: rgba(26, 115, 232, 0.1);
+    color: var(--secondary-color);
+}
+
+.status-resolved {
+    background: rgba(67, 160, 71, 0.1);
+    color: var(--success-color);
+}
+
+.status-closed {
+    background: rgba(113, 128, 150, 0.1);
+    color: var(--text-light);
+}
+
+.empty-message {
+    padding: 40px 25px;
+    text-align: center;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+/* معلومات النظام */
+.system-info {
+    padding: 0 40px 40px;
+}
+
+.info-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 25px 30px;
+    border: 1px solid var(--border-color);
+}
+
+.info-card h3 {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-card h3 i {
+    color: var(--primary-color);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: var(--bg-light);
+    border-radius: var(--radius-sm);
+}
+
+.info-item .label {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.info-item .value {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.status-connected {
+    color: var(--success-color) !important;
+}
+
+/* تصميم متجاوب */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 80px;
+    }
+    
+    .sidebar-header .subtitle,
+    .sidebar-nav a span,
+    .sidebar-footer span {
+        display: none;
+    }
+    
+    .sidebar-header {
+        padding: 20px 15px;
+    }
+    
+    .logo {
+        justify-content: center;
+        font-size: 0;
+    }
+    
+    .logo i {
+        font-size: 2rem;
+        margin: 0;
+    }
+    
+    .sidebar-nav a {
+        justify-content: center;
+        padding: 15px;
+    }
+    
+    .sidebar-footer .logout-btn {
+        justify-content: center;
+        padding: 12px;
+    }
+    
+    .main-content {
+        margin-right: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+        transition: transform var(--transition-speed) ease;
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-right: 0;
+    }
+    
+    .page-header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .header-title h1 {
+        font-size: 1.4rem;
+    }
+    
+    .stats-section,
+    .quick-actions,
+    .recent-section,
+    .system-info {
+        padding: 20px;
+    }
+    
+    .recent-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stat-card {
+        padding: 20px;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+    
+    .stat-info h3 {
+        font-size: 1.6rem;
+    }
+}
+
+/* تأثيرات حركية */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card,
+.action-card,
+.recent-card,
+.info-card {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* تنسيقات الأزرار */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0a3a63;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--bg-light);
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c62828;
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background: #2e7d32;
+}
+
+/* تنسيقات النماذج */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: all var(--transition-speed) ease;
+    font-family: inherit;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1);
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* تنسيقات الجداول */
+.table-container {
+    overflow-x: auto;
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px 20px;
+    text-align: right;
+}
+
+th {
+    background: var(--bg-light);
+    font-weight: 600;
+    color: var(--text-dark);
+    border-bottom: 2px solid var(--border-color);
+}
+
+td {
+    border-bottom: 1px solid var(--border-color);
+}
+
+tr:hover td {
+    background: var(--bg-light);
+}
+
+.actions-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.actions-btns a,
+.actions-btns button {
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-edit {
+    background: rgba(26, 115, 232, 0.1);
+    color: var(--secondary-color);
+}
+
+.btn-edit:hover {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.btn-delete {
+    background: rgba(229, 57, 53, 0.1);
+    color: var(--danger-color);
+}
+
+.btn-delete:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* تنسيقات الرسائل */
+.alert {
+    padding: 15px 20px;
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.alert-success {
+    background: rgba(67, 160, 71, 0.1);
+    color: var(--success-color);
+    border: 1px solid rgba(67, 160, 71, 0.2);
+}
+
+.alert-danger {
+    background: rgba(229, 57, 53, 0.1);
+    color: var(--danger-color);
+    border: 1px solid rgba(229, 57, 53, 0.2);
+}
+
+.alert-warning {
+    background: rgba(251, 140, 0, 0.1);
+    color: var(--warning-color);
+    border: 1px solid rgba(251, 140, 0, 0.2);
+}
+
+/* ترقيم الصفحات */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.pagination a,
+.pagination span {
+    padding: 10px 15px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: all var(--transition-speed) ease;
+}
+
+.pagination a {
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+}
+
+.pagination a:hover,
+.pagination span.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.pagination span.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
